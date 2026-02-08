@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeutschMaster A1 | Learn German</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="de-flag">🇩🇪</span> DeutschMaster
+        </div>
+        <ul class="nav-links">
+            <li class="active" onclick="switchTab('vocab')"><i class="fas fa-book"></i> Vocabulary</li>
+            <li onclick="switchTab('grammar')"><i class="fas fa-scroll"></i> Grammar</li>
+            <li onclick="switchTab('flashcards')"><i class="fas fa-layer-group"></i> Flashcards</li>
+        </ul>
+        
+        <div class="daily-stats">
+            <h3>Daily Goal 🎯</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="daily-progress" style="width: 0%"></div>
+            </div>
+            <p><span id="words-today">0</span>/10 Words Reviewed</p>
+            <p class="streak">🔥 Streak: <span id="streak-count">0</span> Days</p>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        
+        <header>
+            <h1 id="page-title">Vocabulary Bank</h1>
+            <div class="search-bar" id="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search German or English...">
+                <select id="filter-type">
+                    <option value="all">All Types</option>
+                    <option value="noun">Nouns</option>
+                    <option value="verb">Verbs</option>
+                    <option value="adjective">Adjectives</option>
+                    <option value="phrase">Phrases</option>
+                </select>
+            </div>
+        </header>
+
+        <section id="vocab-view" class="view active">
+            <div class="vocab-grid" id="vocab-grid">
+                </div>
+        </section>
+
+        <section id="grammar-view" class="view">
+            <div class="grammar-container" id="grammar-container">
+                </div>
+        </section>
+
+        <section id="flashcards-view" class="view">
+            <div class="flashcard-container">
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <h2 id="fc-german">Hallo</h2>
+                            <p id="fc-type">Phrase</p>
+                            <small>Tap to flip</small>
+                        </div>
+                        <div class="card-back">
+                            <h2 id="fc-english">Hello</h2>
+                            <p class="example" id="fc-sentence">Hallo! Wie geht es dir?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fc-controls">
+                    <button class="btn-bad" onclick="nextCard(false)">Needs Practice 😓</button>
+                    <button class="btn-good" onclick="nextCard(true)">Got it! 😎</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
